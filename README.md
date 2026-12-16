@@ -50,6 +50,14 @@ Use `docker compose down` to stop the stack and retain the named volumes. The [o
 | Redis and Celery | Queue and run feature embedding jobs |
 | [Separate collection pipeline](data_scraping_pipeline_v2/README.md) | Prepare the catalog and track collection progress independently of the web stack |
 
+## How the project is tested
+
+The [testing guide](docs/testing.md) covers pytest, PostgreSQL integration, Hypothesis, Vitest, Playwright, Postman and local load checks. The [test strategy and evidence](docs/testing/strategy.md) link product risks to executable tests and distinguish model evaluation from software correctness.
+
+## Debugging case studies
+
+The [debugging portfolio](docs/debugging/README.md) traces six investigations from symptom to verification. Start with [a chart that totaled 244%](docs/debugging/chart-extraction.md), [duplicate searches and chat citations](docs/debugging/workspace.md), or [browser, migration and bundle issues](docs/debugging/runtime.md).
+
 ## Access and limitations
 
 - Registered accounts have private workspaces. Temporary credentials expire 30 minutes after creation. **All guests share one editable workspace.** Keep sensitive information out of guest sessions.

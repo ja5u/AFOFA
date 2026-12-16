@@ -2,7 +2,7 @@
 
 [Project home](../README.md) · [API guide](api.md)
 
-Run each block from the repository root in a new PowerShell session. Use Python 3.12, Node.js 24 and npm to match the Docker builds.
+Run each block from the repository root in a new PowerShell session. Use Python 3.12, Node.js 24 and npm to match the Docker builds. See the [test strategy and recorded results](testing/strategy.md) for coverage, limitations and regression cases.
 
 ## Backend
 
@@ -11,8 +11,8 @@ Use a development PostgreSQL role with permission to create a test database. Set
 ```powershell
 Set-Location allforoneforall/backend
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe manage.py test apps common --settings=config.test_settings --keepdb
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
+.\.venv\Scripts\python.exe -m pytest -q --cov --cov-report=term --cov-report=xml:coverage.xml
 ```
 
 Test settings skip catalog and contact migrations that depend on scraper tables. Check real migrations with the Docker smoke test. The [workspace tests](../allforoneforall/backend/apps/accounts/test_access.py) exercise CSRF, expiry, guest sharing, duplicate searches and access attempts across accounts.
@@ -22,6 +22,7 @@ Test settings skip catalog and contact migrations that depend on scraper tables.
 ```powershell
 Set-Location allforoneforall/frontend
 npm ci
+npm run test:coverage
 npm run build
 ```
 
@@ -39,7 +40,32 @@ npm install
 npm test
 ```
 
-Python tests cover scheduling, persistence and retries. JavaScript tests check extraction against fixtures. Review skips separately from passes.
+Python tests cover scheduling, persistence and retries. Set `TEST_DATABASE_URL` to a disposable PostgreSQL database with permission to create schemas before running pytest to include the five-worker sweep. Otherwise that case skips. JavaScript tests check extraction against fixtures.
+
+## Live integration, browser and API tests
+
+Start the local Compose stack first. The queue test submits a random missing product ID, reads the result and forgets it. The browser test creates a real temporary account in this local stack. It advances browser time to verify the expiry screen. Backend tests separately verify server-side denial after expiry.
+
+```powershell
+docker compose up -d --build --wait --wait-timeout 180
+$python = "allforoneforall/backend/.venv/Scripts/python.exe"
+& $python -m playwright install chromium
+& $python -m pytest allforoneforall/tests/e2e allforoneforall/tests/integration -q
+```
+
+With Edge installed, set `$env:BROWSER_CHANNEL='msedge'` instead of downloading Chromium. Import the [Postman collection](../allforoneforall/tests/postman/AFOFA.postman_collection.json) into a clean cookie jar or run `npx --yes newman@6 run allforoneforall/tests/postman/AFOFA.postman_collection.json`. Run requests in order. Each run creates a temporary guest and logs out. Repeated runs may trigger the authentication rate limit.
+
+## Load and advisory checks
+
+Use a separate environment to isolate Locust dependencies. Install backend test dependencies and frontend packages first. The scan checks backend code at medium severity or higher, resolved Python runtime requirements and the npm dependency tree. Advisory lookups require internet access.
+
+```powershell
+python -m venv .venv-qa
+$qa = ".venv-qa/Scripts/python.exe"
+& $qa -m pip install -r allforoneforall/tests/requirements-tools.txt
+& $qa allforoneforall/tests/security/checks.py
+& $qa -m locust -f allforoneforall/tests/performance/locustfile.py --headless -u 5 -r 2 -t 15s --only-summary
+```
 
 ## Docker smoke test
 
@@ -49,6 +75,8 @@ Python tests cover scheduling, persistence and retries. JavaScript tests check e
 4. Compare products and save a note. Reload, then verify access with another guest and isolation with a registered account.
 
 ## AI evaluation
+
+Run `allforoneforall/backend/.venv/Scripts/python.exe allforoneforall/tests/ai/embeddings/evaluate_local.py` to evaluate the configured FastEmbed model at the application cutoff. The first run may download weights. The report goes to `embeddings/results/local.json`. Offline pytest checks dataset contracts separately from model accuracy.
 
 Use the backend virtual environment and a development catalog matching the examples. Hosted requests require credentials and may incur charges.
 

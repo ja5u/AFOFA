@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=8,<10
+pytest-django>=4.9,<5
+pytest-cov>=6,<8
+hypothesis>=6,<7
+playwright>=1.50,<2
+bandit>=1.8,<2

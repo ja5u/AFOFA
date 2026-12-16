@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "AFOFA local session lifecycle",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Bootstrap CSRF",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/session/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Bootstrap CSRF\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.account).to.equal(null);",
+              "  if (body.csrf) pm.collectionVariables.set('csrf', body.csrf);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create temporary workspace access",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/temporary/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Create temporary workspace access\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.account.workspace).to.eql('temporary');",
+              "  pm.expect(body.account.remainingMs).to.be.within(1, 1800000);",
+              "  if (body.csrf) pm.collectionVariables.set('csrf', body.csrf);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read shared history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/assistant/sessions/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read shared history\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body).to.be.an('array');",
+              "  if (body.csrf) pm.collectionVariables.set('csrf', body.csrf);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sign out",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrf}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sign out\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.account).to.equal(null);",
+              "  if (body.csrf) pm.collectionVariables.set('csrf', body.csrf);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject anonymous history access",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/assistant/sessions/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Reject anonymous history access\", function () {",
+              "  pm.response.to.have.status(403);",
+              "  const body = pm.response.json();",
+              "  if (body.csrf) pm.collectionVariables.set('csrf', body.csrf);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

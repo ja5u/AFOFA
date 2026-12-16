@@ -23,6 +23,11 @@ __pycache__/
 .model-cache/
 staticfiles/
 .coverage
+.coverage.*
+coverage.xml
+.hypothesis/
+playwright-report/
+test-results/
 htmlcov/
 coverage/
 
