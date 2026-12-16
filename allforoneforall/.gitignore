@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+!.env.*.example
+AGENT_HANDOFF.md
+tests/ai/*/results/
+__pycache__/
+.pytest_cache/
+.venv/
+.venv-*/
+backend/.venv/
+backend/.model-cache/
+backend/staticfiles/
+frontend/node_modules/
+frontend/dist/
+frontend/vite.*.log

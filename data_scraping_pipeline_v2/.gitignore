@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+!.env.*.example
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+.venv-*/
+data/pipeline.db*
+data/celerybeat-schedule.*
+logs/
+sample_output/
+output/

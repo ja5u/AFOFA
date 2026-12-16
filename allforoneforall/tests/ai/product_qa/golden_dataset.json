@@ -1,0 +1,53 @@
+{
+  "description": "Catalog-grounded Q&A examples with expected source fields.",
+  "cases": [
+    {
+      "id": "3d_repo_price",
+      "product_ids": ["190639"],
+      "question": "What starting price is listed for 3D Repo?",
+      "answerable": true,
+      "expected_fields": ["pricing"],
+      "expected_product_ids": ["190639"]
+    },
+    {
+      "id": "3d_repo_integration",
+      "product_ids": ["190639"],
+      "question": "Does 3D Repo list Procore as an integration?",
+      "answerable": true,
+      "expected_fields": ["integrations"],
+      "expected_product_ids": ["190639"]
+    },
+    {
+      "id": "3d_repo_phone_support",
+      "product_ids": ["190639"],
+      "question": "Does 3D Repo list phone support?",
+      "answerable": true,
+      "expected_fields": ["support_and_training.support"],
+      "expected_product_ids": ["190639"]
+    },
+    {
+      "id": "3d_repo_feature_detail",
+      "product_ids": ["190639"],
+      "question": "What does the Activity Tracking feature do for 3D Repo?",
+      "answerable": true,
+      "expected_fields": ["features.catalog_entries"],
+      "expected_product_ids": ["190639"]
+    },
+    {
+      "id": "compare_phone_support",
+      "product_ids": ["190639", "10036038"],
+      "question": "Compare whether 3D Repo and 3D Viewer list phone support.",
+      "answerable": true,
+      "expected_fields": ["support_and_training.support"],
+      "expected_product_ids": ["190639", "10036038"]
+    },
+    {
+      "id": "unavailable_revenue_fact",
+      "product_ids": ["190639"],
+      "question": "What was 3D Repo's annual revenue last year?",
+      "answerable": false,
+      "expected_fields": [],
+      "expected_product_ids": []
+    }
+  ]
+}

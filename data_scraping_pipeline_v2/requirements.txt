@@ -1,0 +1,9 @@
+celery[redis]>=5.3
+playwright>=1.44
+camoufox>=0.5.9
+filelock>=3.12
+beautifulsoup4>=4.12
+lxml>=5.0
+markdownify>=0.12
+pytest>=8.0
+psycopg[binary]>=3.2

@@ -1,0 +1,1 @@
+{ "name": "who-uses-js-tests", "private": true, "scripts": { "test": "node test_who_uses.js" }, "devDependencies": { "jsdom": "^24.0.0" } }

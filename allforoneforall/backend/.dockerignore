@@ -1,0 +1,17 @@
+**
+!requirements.txt
+!manage.py
+!apps/
+!apps/**
+!common/
+!common/**
+!config/
+!config/**
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/*.log
+**/tests/
+**/tests.py
+**/test_*.py
+

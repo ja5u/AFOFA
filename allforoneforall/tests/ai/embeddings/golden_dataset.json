@@ -1,0 +1,87 @@
+{
+  "embedding_text": "feature description only; feature names are retained for review but not sent to the model",
+  "similarity_cutoff": 0.8,
+  "label_rule": "similar means the descriptions express the same or near-equivalent capability; related-but-distinct capabilities are different",
+  "pairs": [
+    {
+      "id": "behavior_analytics_spelling_variant",
+      "label": "similar",
+      "feature_a": "Behavioral Analytics",
+      "description_a": "Track and analyse user behavior within a system or network",
+      "feature_b": "Behavior Analytics",
+      "description_b": "Track and analyze user behavior within a system or network"
+    },
+    {
+      "id": "reporting_analytics_semantic_pair",
+      "label": "similar",
+      "feature_a": "Reporting/Analytics",
+      "description_a": "View and track pertinent metrics to find patterns and gain insights from data",
+      "feature_b": "Reporting & Statistics",
+      "description_b": "Collection, analysis, and representation of numerical data and generation of reports to understand various patterns"
+    },
+    {
+      "id": "customizable_templates_same_capability",
+      "label": "similar",
+      "feature_a": "Customizable Templates",
+      "description_a": "Pre-designed layouts that can be customized to match preferences and requirements",
+      "feature_b": "Customizable Templates",
+      "description_b": "Pre-designed layouts that can be customized to match preferences and requirements"
+    },
+    {
+      "id": "activity_tracking_same_capability",
+      "label": "similar",
+      "feature_a": "Activity Tracking",
+      "description_a": "Track and document all activities across devices, networks, and other systems",
+      "feature_b": "Activity Tracking",
+      "description_b": "Track and document all activities across devices, networks, and other systems"
+    },
+    {
+      "id": "data_import_export_same_capability",
+      "label": "similar",
+      "feature_a": "Data Import/Export",
+      "description_a": "Import and export data to and from software applications",
+      "feature_b": "Data Import/Export",
+      "description_b": "Import and export data to and from software applications"
+    },
+    {
+      "id": "system_activity_vs_web_behavior_tracking",
+      "label": "different",
+      "feature_a": "Activity Tracking",
+      "description_a": "Track and document all activities across devices, networks, and other systems",
+      "feature_b": "Behavior Tracking",
+      "description_b": "Track visitors' or audience's responses across web pages and other optimized content"
+    },
+    {
+      "id": "audience_vs_behavioral_targeting",
+      "label": "different",
+      "feature_a": "Audience Targeting",
+      "description_a": "Identify a particular segment of population based on specific criteria and customize your efforts to attract their attention",
+      "feature_b": "Behavioral Targeting",
+      "description_b": "Display advertising and marketing messages to users based on their browsing history and preferences"
+    },
+    {
+      "id": "forms_vs_campaign_segmentation",
+      "label": "different",
+      "feature_a": "Customizable Forms",
+      "description_a": "Customize contracts and forms to collect specific information",
+      "feature_b": "Campaign Segmentation",
+      "description_b": "Group campaigns by project, client, or campaign for better management"
+    },
+    {
+      "id": "behavioral_targeting_vs_ab_testing",
+      "label": "different",
+      "feature_a": "Behavioral Targeting",
+      "description_a": "Display advertising and marketing messages to users based on their browsing history and preferences",
+      "feature_b": "A/B Testing",
+      "description_b": "Test multiple versions of emails, forms, content, or other campaign elements to gauge effectiveness"
+    },
+    {
+      "id": "activity_dashboard_vs_access_control",
+      "label": "different",
+      "feature_a": "Activity Dashboard",
+      "description_a": "Dashboard to view the status of ongoing processes, identify current incidents and track past activities",
+      "feature_b": "Access Controls/Permissions",
+      "description_b": "Define levels of authorization for access to specific files or systems"
+    }
+  ]
+}

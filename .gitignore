@@ -1,0 +1,55 @@
+# Local secrets and private keys. Keep shareable configuration templates.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local environments, dependencies and generated builds
+.venv/
+.venv-*/
+venv/
+node_modules/
+dist/
+.vite/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.model-cache/
+staticfiles/
+.coverage
+htmlcov/
+coverage/
+
+# Logs, runtime state and local database backups
+*.log
+logs/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.dump
+/backups/
+*.sql.gz
+celerybeat-schedule*
+
+# Keep schema SQL, category links, test fixtures and golden datasets in Git.
+/data_scraping_pipeline_v2/output/
+/data_scraping_pipeline_v2/sample_output/
+/allforoneforall/tests/ai/*/results/
+
+# Local workspace files and internal notes
+AGENT_HANDOFF.md
+.vscode/settings.json
+.vscode/*.local.json
+.idea/
+.DS_Store
+Thumbs.db

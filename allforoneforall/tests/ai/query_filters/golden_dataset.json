@@ -1,0 +1,101 @@
+{
+  "description": "Natural-language queries with expected category and exact stored JSON field paths.",
+  "cases": [
+    {
+      "id": "feature_field",
+      "query": "I need software for confidential peer and manager feedback.",
+      "expected_category": "360 Degree Feedback Software",
+      "expected_filters": [
+        {"field": "features.catalog_entries", "operator": "semantic_match", "value": "confidential peer and manager feedback"}
+      ]
+    },
+    {
+      "id": "integration_field",
+      "query": "I need AB Testing software that connects with WordPress.",
+      "expected_category": "Ab Testing Software",
+      "expected_filters": [
+        {"field": "integrations", "operator": "contains", "value": "WordPress"}
+      ]
+    },
+    {
+      "id": "pricing_fields",
+      "query": "Find 3D CAD software under 100 per month with both a free trial and a free version.",
+      "expected_category": "3D Cad Software",
+      "expected_filters": [
+        {"field": "pricing.starting_price.amount", "operator": "lte", "value": "100"},
+        {"field": "pricing.free_trial", "operator": "equals", "value": "true"},
+        {"field": "pricing.free_version", "operator": "equals", "value": "true"}
+      ]
+    },
+    {
+      "id": "support_and_deployment_fields",
+      "query": "For Accounts Payable software, I require phone support and on-premise deployment.",
+      "expected_category": "Accounts Payable Software",
+      "expected_filters": [
+        {"field": "support_and_training.support", "operator": "available", "value": "Phone Support"},
+        {"field": "support_and_training.deployment", "operator": "available", "value": "On-Premise Deployment"}
+      ]
+    },
+    {
+      "id": "training_field",
+      "query": "I want 360 Degree Feedback software that offers live online training.",
+      "expected_category": "360 Degree Feedback Software",
+      "expected_filters": [
+        {"field": "support_and_training.training", "operator": "available", "value": "Live Online"}
+      ]
+    },
+    {
+      "id": "typical_users_field",
+      "query": "Find 360 Degree Feedback software specifically intended for small businesses.",
+      "expected_category": "360 Degree Feedback Software",
+      "expected_filters": [
+        {"field": "support_and_training.typical_users", "operator": "available", "value": "Small businesses"}
+      ]
+    },
+    {
+      "id": "review_profile_fields",
+      "query": "Prefer AB Testing products used by small businesses and marketing and advertising companies.",
+      "expected_category": "Ab Testing Software",
+      "expected_filters": [
+        {"field": "who_uses.company_size.values_percent", "operator": "preference", "value": "Small business"},
+        {"field": "who_uses.top_industries.items", "operator": "preference", "value": "Marketing and Advertising"}
+      ]
+    },
+    {
+      "id": "job_function_field",
+      "query": "Prefer AB Testing products used by marketing teams.",
+      "expected_category": "Ab Testing Software",
+      "expected_filters": [
+        {"field": "who_uses.top_job_functions.items", "operator": "preference", "value": "Marketing"}
+      ]
+    },
+    {
+      "id": "product_name_field",
+      "query": "Show me AutoCAD in the 3D CAD category.",
+      "expected_category": "3D Cad Software",
+      "expected_filters": [
+        {"field": "identity.name", "operator": "equals", "value": "AutoCAD"}
+      ]
+    },
+    {
+      "id": "category_without_filters",
+      "query": "I am exploring AB Testing software.",
+      "expected_category": "Ab Testing Software",
+      "expected_filters": []
+    },
+    {
+      "id": "multiple_categories",
+      "query": "I need both a help desk system and accounting software.",
+      "expected_categories": ["Help Desk Software", "Accounting Software"],
+      "expected_filters": []
+    },
+    {
+      "id": "misspelled_category_and_feature",
+      "query": "I need absence managment software that provides live online training.",
+      "expected_category": "Absence Management Software",
+      "expected_filters": [
+        {"field": "support_and_training.training", "operator": "available", "value": "Live Online"}
+      ]
+    }
+  ]
+}

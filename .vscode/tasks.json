@@ -1,0 +1,46 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start frontend dev server",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"${workspaceFolder}/allforoneforall/frontend",
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start full project",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"${workspaceFolder}/allforoneforall/frontend",
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start backend server",
+			"type": "shell",
+			"command": "${workspaceFolder}/allforoneforall/backend/.venv/bin/python",
+			"windows": {
+				"command": "${workspaceFolder}/allforoneforall/backend/.venv/Scripts/python.exe"
+			},
+			"args": [
+				"${workspaceFolder}/allforoneforall/backend/manage.py",
+				"runserver",
+				"127.0.0.1:8000"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
