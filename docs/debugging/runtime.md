@@ -1,6 +1,6 @@
 # Browser, database and build investigations
 
-[Debugging index](README.md) · [Docker operations](../../docker/README.md)
+[Debugging index](README.md) · [Docker operations](../operations/docker.md)
 
 ## Temporary login
 
@@ -10,7 +10,7 @@
 
 **Current design.** [App.tsx](../../allforoneforall/frontend/src/app/App.tsx) keeps a reference to the listening instance and sends through that same instance. Other tabs can still refresh their authentication state. The password stays out of persistent browser storage.
 
-**Check.** The [Playwright journey](../../allforoneforall/tests/e2e/test_guest.py) reads the credentials, signs out, signs back in and advances browser time. Run it using the [live test instructions](../testing.md#live-integration-browser-and-api-tests). It exercises one tab. To check propagation manually, open two tabs in the same browser profile and confirm that signing in on one keeps its dialog visible while the other updates. Never include the temporary password in a screenshot or log.
+**Check.** The [Playwright journey](../../allforoneforall/tests/e2e/test_guest.py) reads the credentials, signs out, signs back in and advances browser time. Run it using the [live test instructions](../testing/run.md#live-integration-browser-and-api-tests). It exercises one tab. To check propagation manually, open two tabs in the same browser profile and confirm that signing in on one keeps its dialog visible while the other updates. Never include the temporary password in a screenshot or log.
 
 ## Database startup
 

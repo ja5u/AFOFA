@@ -12,3 +12,7 @@ data/celerybeat-schedule.*
 logs/
 sample_output/
 output/
+
+# Local category source and standalone sample runner
+/capterra_category_links.csv
+/run_sample.py

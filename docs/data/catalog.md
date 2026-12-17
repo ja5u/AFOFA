@@ -1,8 +1,8 @@
 # Populate a fresh application catalog
 
-[Project home](../README.md) · [Database schema](../data_scraping_pipeline_v2/DATABASE_SCHEMA.md) · [Backup and restore](../docker/README.md)
+[Project home](../../README.md) · [Database schema](schema.md) · [Backup and restore](../operations/docker.md)
 
-The [collector](../data_scraping_pipeline_v2/README.md) and the Compose application use separate databases by default. A successful health check confirms the API responds. It says nothing about product availability.
+The [collector](collection.md) and the Compose application use separate databases by default. A successful health check confirms the API responds. It says nothing about product availability.
 
 ## Choose the transfer scope
 
@@ -45,3 +45,13 @@ The default command queues products without vectors for the active model. Produc
 ```sh
 docker compose exec -T db psql -U afofa -d afofa -c "SELECT c.name, count(*) AS products FROM categories c JOIN product_categories pc USING(category_id) WHERE c.is_active GROUP BY c.category_id ORDER BY products DESC LIMIT 5;"
 ```
+
+## Preserve compatible embeddings during transfer
+
+For a source that already has vectors from the same model, include `-t public.product_feature_embeddings` in the **original** dump command. Verify the destination vector table is empty before restoring. Use the same four-table transfer scope as the Railway demo. Reset both identity sequences after importing and compare vector counts by model using the query above.
+
+```sh
+docker compose exec -T db psql -U afofa -d afofa -c "SELECT setval(pg_get_serial_sequence('product_feature_embeddings','id'), COALESCE(MAX(id),1), COUNT(*) > 0) FROM product_feature_embeddings;"
+```
+
+A different model can produce incompatible vectors even when it returns the same number of dimensions. For a model change, use the three-table import and generate new embeddings.

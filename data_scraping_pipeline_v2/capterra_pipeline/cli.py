@@ -74,9 +74,6 @@ def cmd_run(a, s: Settings):
 
 def cmd_start(a, s: Settings):
     from .tasks import recover
-    source = Path(__file__).resolve().parents[1] / "capterra_category_links.csv"
-    cmd_init(argparse.Namespace(categories=source, batch_size=s.batch_size,
-                                pages_per_window=s.pages_per_window), s)
     repo = build_repository(s)
     repo.set_meta("scraping_enabled", "on")
     try:
@@ -142,7 +139,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="capterra_pipeline")
     sub = p.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("init")
-    i.add_argument("--categories", default="capterra_category_links.csv")
+    i.add_argument("--categories", required=True)
     i.add_argument("--batch-size", type=int, default=2)
     i.add_argument("--pages-per-window", type=int, default=3)
     for name in ("run", "watch", "start", "stop", "status", "export", "pages"):

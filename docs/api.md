@@ -1,6 +1,6 @@
 # HTTP API guide
 
-[Project home](../README.md) · [Architecture](../allforoneforall/PROJECT_STRUCTURE.md)
+[Project home](../README.md) · [Architecture](architecture.md)
 
 The local API starts at `http://127.0.0.1:8080/api/`. Use JSON, preserve trailing slashes and send cookies with requests.
 
@@ -20,15 +20,15 @@ Start with `GET /api/auth/session/`. Save the returned `csrf` token and send it 
 
 ## Search lifecycle
 
-Send `POST /api/assistant/interpret/` with `{"query":"3D CAD software with a free trial"}`. An existing search returns `session`. Otherwise review the suggested query, categories and filters. Use the exact category names available from `GET /api/assistant/categories/`.
+Send `POST /api/assistant/interpret/` with `{"query":"3D Architecture software with a free trial"}`. An existing search returns `session`. Otherwise review the suggested query, categories and filters. Use the exact category names available from `GET /api/assistant/categories/`.
 
 Submit the reviewed values to `POST /api/assistant/sessions/create/`. The following example assumes the named category exists.
 
 ```json
 {
-  "original_query": "3D CAD software with a free trial",
-  "confirmed_query": "3D CAD software with a free trial",
-  "categories": ["3D CAD Software"],
+  "original_query": "3D Architecture software with a free trial",
+  "confirmed_query": "3D Architecture software with a free trial",
+  "categories": ["3D Architecture Software"],
   "conditions": [{"field": "pricing.free_trial", "operator": "equals", "value": "true"}]
 }
 ```
@@ -43,6 +43,16 @@ HTTP 201 returns `session_id`, `session` and `graphs`. A reused search returns H
 | POST | `sessions/{id}/graphs/` | Send `category_slug`, one-based `page` and optional `combine_two_pages` |
 | POST | `sessions/{id}/ask/` | Send `question` and `product_ids` from visited pages |
 | DELETE | `sessions/{id}/` | Delete the search and linked messages |
+
+### Ask a question about a graph
+
+Read IDs from `graphs[category_slug].products[].identity.product_id`. Replace the example IDs with IDs from a page visited in this search, then POST to `/api/assistant/sessions/{id}/ask/`.
+
+```json
+{"question": "How many products are on this page?", "product_ids": ["example-a", "example-b"]}
+```
+
+A scope count uses distinct permitted IDs. Passing two valid IDs asks about two products even if the category has 125. The response includes `answer`, `citations` and `matched_product_ids`. Counts can have empty citations. For an executable authentication sequence, use the [Postman collection](../allforoneforall/tests/postman/AFOFA.postman_collection.json).
 
 ## Contact discovery
 

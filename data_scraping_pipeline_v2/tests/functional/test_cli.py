@@ -6,22 +6,20 @@ from capterra_pipeline import cli
 from capterra_pipeline.config import Settings
 
 
-def test_start_loads_the_csv_enables_scraping_and_queues_background_work(monkeypatch, tmp_path):
+def test_start_queues_database_work_without_importing_categories(monkeypatch, tmp_path):
     repo = Mock()
-    init_calls = []
+    importer = Mock()
     queued = Mock()
     tasks = ModuleType("capterra_pipeline.tasks")
     tasks.recover = SimpleNamespace(delay=queued)
     monkeypatch.setitem(sys.modules, "capterra_pipeline.tasks", tasks)
-    monkeypatch.setattr(cli, "cmd_init", lambda args, settings: init_calls.append((args, settings)))
+    monkeypatch.setattr(cli, "cmd_init", importer)
     monkeypatch.setattr(cli, "build_repository", lambda settings: repo)
     settings = Settings(db_path=str(tmp_path / "state.db"))
 
     cli.cmd_start(SimpleNamespace(), settings)
 
-    args, passed_settings = init_calls[0]
-    assert args.categories.name == "capterra_category_links.csv"
-    assert passed_settings is settings
+    importer.assert_not_called()
     repo.set_meta.assert_called_once_with("scraping_enabled", "on")
     queued.assert_called_once_with()
 

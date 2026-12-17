@@ -86,6 +86,10 @@ def test_postgres_parallel_workers_commit_all_categories_page_by_page(monkeypatc
         scheduler.repo.add_categories(
             [f"https://example.test/{slug}/" for slug in category_slugs]
         )
+        # Simulate a catalog restored without scraper state.
+        with db.tx() as conn:
+            conn.execute("DELETE FROM category_scrape_progress")
+        scheduler.repo.set_meta("scraping_enabled", "on")
         fetcher = PageFetcher(db, len(category_slugs))
 
         def worker():
@@ -95,6 +99,7 @@ def test_postgres_parallel_workers_commit_all_categories_page_by_page(monkeypatc
         with ThreadPoolExecutor(max_workers=5) as pool:
             list(pool.map(lambda _: worker(), range(5)))
 
+        scheduler.repo.set_meta("scraping_enabled", "on")
         states = scheduler.repo.schedule_status()
         with db.tx() as conn:
             attempts = conn.execute(

@@ -26,7 +26,7 @@ This distinction matters. Scaling the incorrect values to sum to 100 would hide 
 
 ## Verify with a saved fixture
 
-After installing the [JavaScript test dependencies](../testing.md#collection-pipeline), run from the repository root.
+After installing the [JavaScript test dependencies](../testing/run.md#collection-pipeline), run from the repository root.
 
 ```sh
 npm --prefix data_scraping_pipeline_v2/tests/functional/js test

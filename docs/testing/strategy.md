@@ -1,6 +1,8 @@
 # Test strategy and evidence
 
-[Run the suites](../testing.md) Â· [Architecture](../../allforoneforall/PROJECT_STRUCTURE.md)
+[Documentation index](../../README.md)
+
+[Run the suites](run.md) · [Architecture](../architecture.md)
 
 ## How to review a change
 
@@ -19,7 +21,7 @@ Start with the smallest test that can detect the fault. Use the database for own
 | A database write loses a page | [Staging tests](../../data_scraping_pipeline_v2/tests/functional/test_redis_page_stager.py) | Retain the staged batch on failure and acknowledge only after commit. |
 | A worker listens on the wrong queue | [Live integration](../../allforoneforall/tests/integration/test_worker.py) | A missing product job returns through Redis after a real PostgreSQL lookup. This does not exercise model inference. |
 
-## Local verification Â· 16 December 2026
+## Local verification · 16 December 2026
 
 These measurements describe a local run. Re-run before quoting results for a different revision.
 
@@ -34,7 +36,7 @@ These measurements describe a local run. Re-run before quoting results for a dif
 
 ### Performance baseline
 
-Locust ran against the local Compose stack with five virtual users, a ramp of two users per second, 0.5â€“1.5 seconds between requests and a 15-second limit. Of 63 requests, none failed.
+Locust ran against the local Compose stack with five virtual users, a ramp of two users per second, 0.5 to 1.5 seconds between requests and a 15-second limit. Of 63 requests, none failed.
 
 | Endpoint | Requests | Median | Approximate p95 |
 | --- | ---: | ---: | ---: |

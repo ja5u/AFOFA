@@ -1,6 +1,6 @@
 # Tracing behavior across the API and the interface
 
-[Debugging index](README.md) · [Test setup](../testing.md)
+[Debugging index](README.md) · [Test setup](../testing/run.md)
 
 ## Repeated searches
 
@@ -10,7 +10,7 @@
 
 **Current behavior.** In the [assistant views](../../allforoneforall/backend/apps/assistant/views.py), `_query_key` folds case and normalizes whitespace. The lookup compares both original and confirmed wording in the caller's active workspace. During creation, PostgreSQL transaction locks serialize requests for the same normalized keys in that workspace.
 
-**Regression evidence.** The [API test](../../allforoneforall/backend/tests/api/test_workspace.py) stores “Find CAD” with confirmed wording “3D CAD”. Both a whitespace and case variation and the confirmed phrase must return the stored ID. The mocked interpreter must receive zero calls. The [access tests](../../allforoneforall/backend/apps/accounts/test_access.py) check the opposite case. A guest receives a separate ID from the registered owner, and a second guest reuses the shared ID. These sequential tests do not simulate simultaneous submissions.
+**Regression evidence.** The [API test](../../allforoneforall/backend/tests/api/test_workspace.py) stores “Find CAD” with confirmed wording “3D Architecture”. Both a whitespace and case variation and the confirmed phrase must return the stored ID. The mocked interpreter must receive zero calls. The [access tests](../../allforoneforall/backend/apps/accounts/test_access.py) check the opposite case. A guest receives a separate ID from the registered owner, and a second guest reuses the shared ID. These sequential tests do not simulate simultaneous submissions.
 
 ## Counts and citations
 
@@ -28,7 +28,7 @@ These checks establish the current behavior. A generic chatbot error alone is in
 
 ## Run the focused checks
 
-Use the development database settings and dependencies in the [testing guide](../testing.md). Start each block from the repository root.
+Use the development database settings and dependencies in the [testing guide](../testing/run.md). Start each block from the repository root.
 
 ```powershell
 Set-Location allforoneforall/backend

@@ -1,5 +1,7 @@
 # PostgreSQL data schema
 
+[Documentation index](../../README.md)
+
 ## Scope
 
 This document defines five tables for storing extracted product data and tracking the initial category scrape. Product details are extracted directly to structured JSON and stored in PostgreSQL as `JSONB`.
@@ -9,7 +11,7 @@ The schema covers the initial collection and its page-level retries. Product ref
 ## Table relationships
 
 ```text
-categories 1 ─── 1 category_scrape_progress
+categories 1 ─── 0..1 category_scrape_progress
 categories 1 ─── many scrape_attempts
 products   many ─── many categories, linked by product_categories
 ```
@@ -41,7 +43,7 @@ One row per category source URL.
 | `name` | `TEXT` | No |  | Human-readable category name. |
 | `slug` | `TEXT` | No | Unique | URL-derived category slug. |
 | `category_url` | `TEXT` | No | Unique | Capterra category page URL. |
-| `source_position` | `INTEGER` | No |  | Category order in the CSV source. |
+| `source_position` | `INTEGER` | No |  | Stable order assigned when the category is added. |
 | `is_active` | `BOOLEAN` | No |  | Whether the initial scraper should include this category. |
 
 ## 3. `product_categories`
@@ -131,7 +133,7 @@ The Django application migration also creates `product_feature_embeddings` and e
 | `embedding` | `VECTOR(384)` | Feature-description vector from `sentence-transformers/all-MiniLM-L6-v2`. |
 | `created_at`, `updated_at` | `TIMESTAMPTZ` | Row timestamps. |
 
-There is one row per described feature and model. Empty feature descriptions are skipped. A cosine HNSW index supports nearest-feature lookups; the product/model index supports listing a product's vectors. When a product is scraped again, the active model's rows for that product are replaced from the newly committed JSON. Other model-version rows are retained.
+There is one row per described feature and model. Empty feature descriptions are skipped. A cosine HNSW index supports nearest-feature lookups; the product/model index supports listing a product's vectors. The [embedding service](../../allforoneforall/backend/apps/catalog/services/embeddings.py) reuses unchanged vectors, upserts changed rows and removes obsolete feature indices for the active model. Other model-version rows are retained.
 
 ## Credential audit events
 
@@ -144,4 +146,17 @@ The Django application creates `credential_audit_logs` for credential lifecycle 
 | `event` | `VARCHAR(24)` | `issued`, `used`, `expired`, or `revoked`. |
 | `occurred_at` | `TIMESTAMPTZ` | When the event was recorded. |
 
-Indexes support browsing recent events and a single temporary credential's timeline. The accounts app currently exposes `record_credential_event(...)`; the temporary-password workflow will call it when that workflow is implemented.
+
+The [account views](../../allforoneforall/backend/apps/accounts/views.py) record issuance and use. [Expiry handling](../../allforoneforall/backend/apps/accounts/authentication.py) records detected expiration. The schema also allows `revoked`. Runtime diagnostic logs are separate.
+
+## Application tables and access
+
+Django migrations own the application tables. The [collector SQL](../../data_scraping_pipeline_v2/capterra_pipeline/infra/postgres_schema.sql) owns the five initial tables above. Create those before running migrations. A catalog-only import omits progress rows. Starting collection initializes missing checkpoints.
+
+| Model or table | Stored fields and relationships |
+| --- | --- |
+| Django user and [Account](../../allforoneforall/backend/apps/accounts/models.py) | Django stores the password hash. The one-to-one account has a public UUID, preferences and optional expiry. A non-null expiry identifies a guest. |
+| `django_session` | Server-side login state referenced by the browser session cookie. A login and a saved product search have separate lifetimes. |
+| [product_search_sessions](../../allforoneforall/backend/apps/sessions/models.py) | Search UUID, owner, workspace, original and confirmed text, category and condition lists, graph state, comparison IDs, notes and timestamps. Private searches are owner-scoped. Guests share the temporary scope. |
+| `session_messages` | Search foreign key, role, text and product references. Deleting the search cascades to its messages. |
+| [product_contacts](../../allforoneforall/backend/apps/contacts/models.py) | Confirmed contact destination associated with a product and shared across workspaces. |

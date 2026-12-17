@@ -1,8 +1,8 @@
 # Testing and evaluation
 
-[Project home](../README.md) · [API guide](api.md)
+[Project home](../../README.md) · [API guide](../api.md)
 
-Run each block from the repository root in a new PowerShell session. Use Python 3.12, Node.js 24 and npm to match the Docker builds. See the [test strategy and recorded results](testing/strategy.md) for coverage, limitations and regression cases.
+Run each block from the repository root in a new PowerShell session. Use Python 3.12, Node.js 24 and npm to match the Docker builds. See the [test strategy and recorded results](strategy.md) for coverage, limitations and regression cases.
 
 ## Backend
 
@@ -15,7 +15,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q --cov --cov-report=term --cov-report=xml:coverage.xml
 ```
 
-Test settings skip catalog and contact migrations that depend on scraper tables. Check real migrations with the Docker smoke test. The [workspace tests](../allforoneforall/backend/apps/accounts/test_access.py) exercise CSRF, expiry, guest sharing, duplicate searches and access attempts across accounts.
+Test settings skip catalog and contact migrations that depend on scraper tables. Check real migrations with the Docker smoke test. The [workspace tests](../../allforoneforall/backend/apps/accounts/test_access.py) exercise CSRF, expiry, guest sharing, duplicate searches and access attempts across accounts.
 
 ## Frontend
 
@@ -53,7 +53,7 @@ $python = "allforoneforall/backend/.venv/Scripts/python.exe"
 & $python -m pytest allforoneforall/tests/e2e allforoneforall/tests/integration -q
 ```
 
-With Edge installed, set `$env:BROWSER_CHANNEL='msedge'` instead of downloading Chromium. Import the [Postman collection](../allforoneforall/tests/postman/AFOFA.postman_collection.json) into a clean cookie jar or run `npx --yes newman@6 run allforoneforall/tests/postman/AFOFA.postman_collection.json`. Run requests in order. Each run creates a temporary guest and logs out. Repeated runs may trigger the authentication rate limit.
+With Edge installed, set `$env:BROWSER_CHANNEL='msedge'` instead of downloading Chromium. Import the [Postman collection](../../allforoneforall/tests/postman/AFOFA.postman_collection.json) into a clean cookie jar or run `npx --yes newman@6 run allforoneforall/tests/postman/AFOFA.postman_collection.json`. Run requests in order. Each run creates a temporary guest and logs out. Repeated runs may trigger the authentication rate limit.
 
 ## Load and advisory checks
 
@@ -80,10 +80,16 @@ Run `allforoneforall/backend/.venv/Scripts/python.exe allforoneforall/tests/ai/e
 
 Use the backend virtual environment and a development catalog matching the examples. Hosted requests require credentials and may incur charges.
 
-| Script under [tests/ai](../allforoneforall/tests/ai/) | Review |
+| Script under [tests/ai](../../allforoneforall/tests/ai) | Review |
 | --- | --- |
 | `query_filters/run_test.py` | Category selection and filters |
 | `product_qa/run_test.py` | Responses against reviewed examples |
 | `embeddings/run_test.py` | Hosted embedding candidates on labeled feature pairs |
 
 Each suite pairs `golden_dataset.json` with a generated `results/latest.json`. Investigate individual failures before adjusting prompts or thresholds. Hosted embedding results do not establish the accuracy of the local FastEmbed model.
+
+## Continuous integration
+
+[GitHub Actions](../../.github/workflows/ci.yml) runs on pushes and pull requests targeting `main`. It prepares disposable services, builds and tests the frontend, runs the backend suite, uploads coverage reports for seven days, exercises extractor fixtures, runs security checks and starts Compose for browser and worker integration tests. Inspect the first failed step and its service logs. Deployment, live collection, hosted model evaluation and load tests are separate operations.
+
+Use [the evidence matrix](strategy.md) to select a focused regression test. Django `TestCase` and `SimpleTestCase` run under pytest alongside pytest functions. Mocked model calls check application behavior without spending provider credits. They cannot measure model quality.

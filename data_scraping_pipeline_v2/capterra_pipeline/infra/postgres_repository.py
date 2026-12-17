@@ -40,6 +40,10 @@ class PostgresStateRepository:
                 conn.execute("UPDATE category_scrape_progress SET status='PAUSED',updated_at=NOW() "
                              "WHERE status <> 'COMPLETED'")
             else:
+                # Imported catalogs may have categories without scraper checkpoints.
+                conn.execute("""INSERT INTO category_scrape_progress(category_id)
+                                SELECT category_id FROM categories WHERE is_active
+                                ON CONFLICT (category_id) DO NOTHING""")
                 conn.execute("UPDATE category_scrape_progress SET status='IN_PROGRESS',updated_at=NOW() "
                              "WHERE status='PAUSED'")
 
